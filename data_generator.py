@@ -1,20 +1,23 @@
 import random
 from datetime import datetime, timedelta
-
 from faker import Faker
 import psycopg2
+import os
+from dotenv import load_dotenv
 
 fake = Faker()
 
 # -----------------------------
 # Database Connection
 # -----------------------------
+load_dotenv()
+
 conn = psycopg2.connect(
-    host="localhost",
-    database="retail_sales_db",
-    user="postgres",
-    password="Hardikpathak@33",
-    port="5432"
+    host=os.getenv("DB_HOST"),
+    database=os.getenv("DB_NAME"),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    port=os.getenv("DB_PORT")
 )
 
 cur = conn.cursor()
